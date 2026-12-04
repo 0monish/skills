@@ -16,6 +16,12 @@ Install Request Changes for Codex in the current project:
 npx skills add 0monish/skills --skill request-changes -a codex
 ```
 
+Install the TIA audit skill:
+
+```bash
+npx skills add 0monish/skills --skill tia-adversarial-audit -a codex
+```
+
 Add `-g` to install across projects. Omit `-a codex` to select another supported agent.
 
 The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) installs directly from this GitHub repository. This collection does not require its own npm package or a custom installer. The private `package.json` is repository tooling; it does not make the GitHub repository private.
@@ -28,11 +34,18 @@ In Codex:
 $request-changes Review this PR and draft concise change requests.
 ```
 
+For a read-only TIA and CI efficiency audit:
+
+```text
+$tia-adversarial-audit Audit this repository's test selection and CI efficiency. Identify root causes and prioritize proven, safe improvements.
+```
+
 The description also supports automatic selection by compatible hosts. Automatic selection is host-dependent. Invoking the skill does not grant permission to publish a review.
 
 | Skill | Purpose |
 | --- | --- |
 | [Request Changes](skills/request-changes/SKILL.md) | Present actionable review findings with direct evidence, a required outcome, and a verification step. |
+| [Adversarial TIA Audit](skills/tia-adversarial-audit/SKILL.md) | Find test-selection and CI inefficiencies, prove root causes, and prioritize safe, measurable improvements. |
 
 The portable instructions use the [Agent Skills format](https://agentskills.io/specification). Optional Codex interface metadata lives in `agents/openai.yaml`. This file is separate from an OpenAPI service definition.
 
@@ -68,10 +81,13 @@ Use Node.js and npm:
 ```bash
 npm ci --ignore-scripts
 npm run check
+for skill in skills/*/; do skills-ref validate "$skill"; done
 npx skills add . --list
 ```
 
-The check validates this collection's deliberately small profile:
+Install the official [skills-ref reference CLI](https://github.com/agentskills/agentskills/tree/main/skills-ref) first. The pinned upstream revision in `.github/workflows/check.yml` is the reference used by CI. Every new or changed skill MUST pass `skills-ref validate ./skills/<name>` before publication. The same command runs for every skill in CI; the local repository checker is complementary, not a replacement. See [AGENTS.md](AGENTS.md) for mandatory maintenance rules.
+
+The repository check validates this collection's deliberately small profile:
 
 - Flat `skills/<name>/SKILL.md` layout, matching lowercase names, and only `name` and `description` frontmatter.
 - A nonempty, single-line description and a nonempty instruction body.
