@@ -40,6 +40,8 @@ For a read-only TIA and CI efficiency audit:
 $tia-adversarial-audit Audit this repository's test selection and CI efficiency. Identify root causes and prioritize proven, safe improvements.
 ```
 
+The TIA skill requires a primary-source and local-evidence preflight before material design decisions. It prioritizes native tools and the smallest measurable optimization, keeps required coverage, and defers complexity without a proven benefit. [Behavioral evaluation cases](docs/tia-skill-evals.md) exercise those decisions across stacks; format validation alone does not certify agent behavior.
+
 The description also supports automatic selection by compatible hosts. Automatic selection is host-dependent. Invoking the skill does not grant permission to publish a review.
 
 | Skill | Purpose |

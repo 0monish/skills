@@ -1,4 +1,4 @@
 interface:
   display_name: "Adversarial TIA Audit"
   short_description: "Audit test impact and eliminate unnecessary CI work"
-  default_prompt: "Use $tia-adversarial-audit to ruthlessly audit test impact analysis and CI efficiency, identify root causes, and prioritize the smallest safe fixes."
+  default_prompt: "Use $tia-adversarial-audit to verify the real bottleneck and primary-source native alternatives before design, then prioritize the smallest proven safe improvements."
