@@ -19,3 +19,13 @@ jobs:
           node-version: "24"
       - run: npm ci --ignore-scripts
       - run: npm run check
+
+      - name: Validate all skills with the official reference CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/skills-ref-venv"
+          "$RUNNER_TEMP/skills-ref-venv/bin/python" -m pip install --disable-pip-version-check "git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+          for skill in skills/*/; do
+            "$RUNNER_TEMP/skills-ref-venv/bin/skills-ref" validate "$skill"
+          done
