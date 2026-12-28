@@ -32,15 +32,34 @@ The description also supports automatic selection by compatible hosts. Automatic
 
 | Skill | Purpose |
 | --- | --- |
-| [Request Changes](skills/request-changes/SKILL.md) | Write short, evidence-backed review findings, one verdict table and delta-only re-reviews. |
+| [Request Changes](skills/request-changes/SKILL.md) | Present actionable review findings with direct evidence, a required outcome, and a verification step. |
 
 The portable instructions use the [Agent Skills format](https://agentskills.io/specification). Optional Codex interface metadata lives in `agents/openai.yaml`. This file is separate from an OpenAPI service definition.
 
 ## Review format
 
-A finding marks itself 🔴 blocking or 🟡 optional, names the trigger and the proof (`reproduced`, `traced` or `reported`), and asks for the smallest fix. The verdict is one table that links the findings. A re-review covers only what changed. [The skill](skills/request-changes/SKILL.md) has the examples.
+```markdown
+### 🔺 HIGH · 🧵 concurrency · issue (blocking): <observable failure>
 
-[Design decisions](docs/request-changes-design.md) and [review evidence](docs/review-evidence.md) record the research behind the first version. The skill works without loading either document.
+- **Problem:** <trigger, defect, consequence>
+- **📎 Evidence (traced):** <source trace>; [Code: function](URL), [Rule: section](URL).
+- **🛠 Change:** <required behavior>
+- **🧪 Check (proposed):** <scenario and expected result>.
+```
+
+Use the expanded form when explanation is needed. A simple correction can be one line:
+
+```markdown
+🧷 **todo (blocking):** Fix the new local variable typo `timeotMs` to `timeoutMs`.
+```
+
+When a repository has no severity scale, use **🛑 Critical, 🔺 High, 🔶 Medium, 🔹 Low**. Keep a repository's existing severity or priority labels without converting them. Defects are `issue` comments; separate kinds use **🚧 Gate, 🧷 Todo, 🔎 Question, 🌱 Suggestion**. These markers differ by shape and always have text labels. `Vulnerability` names a supported security weakness, not a severity or a merge verdict.
+
+One cause gets one canonical thread. Use `Code`, `Rule`, `Run`, `Thread`, and `Fix` link labels only where they help navigation. The summary links findings instead of repeating them. Re-review distinguishes fixed, unverified, refuted, superseded, and deferred claims.
+
+[Eight worked examples](skills/request-changes/references/examples.md) cover security, races, missing proof, compatibility, compact comments, re-review, summaries, and terminology traps. Agents load this reference only when the relevant pattern is needed.
+
+[Design decisions](docs/request-changes-design.md) explain the tradeoffs. [Review evidence](docs/review-evidence.md) contains the KELD census and cross-repository comparisons. The skill works without loading either document.
 
 ## Maintain
 

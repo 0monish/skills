@@ -1,7 +1,5 @@
 # Request Changes: design and validation
 
-> This records the first version. The current [SKILL.md](../skills/request-changes/SKILL.md) replaced its four-field format and severity scale, and removed the examples file.
-
 Research date: 30 October 2026, UTC. The normative workflow is [SKILL.md](../skills/request-changes/SKILL.md). [Review evidence](review-evidence.md) records the corpus, examples, and limits. These documents are optional research context, outside the installed skill.
 
 ## Decision
@@ -63,7 +61,7 @@ The title puts impact first, then topic and intent. Review status stays separate
 
 This uses the separation of severity and security severity described in [GitHub code scanning](https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts) and the [FIRST CVSS v4 qualitative scale](https://www.first.org/cvss/v4.0/specification-document) as terminology references, **not** as authority to invent CVSS scores. The independent review-intent grammar is informed by [Conventional Comments](https://conventionalcomments.org/). Shape and text redundancies follow [W3C use-of-color guidance](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), without claiming WCAG certification.
 
-The first version's worked examples were routed only when the case is complex or ambiguous. They contain historical primary links and explicit limits, not current findings. Markdown examples are not duplicated as executable templates or JSON.
+The optional [worked examples](../skills/request-changes/references/examples.md) are routed only when the case is complex or ambiguous. They contain historical primary links and explicit limits, not current findings. Markdown examples are not duplicated as executable templates or JSON.
 
 ### Lists, tables, and links have different jobs
 
